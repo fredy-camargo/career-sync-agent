@@ -1,0 +1,52 @@
+# === Variables de entorno y secretos ===
+.env
+.env.*
+!.env.example
+
+# === Credenciales, tokens OAuth y llaves ===
+token.json
+credentials.json
+client_secret*.json
+*.pem
+*.key
+
+# === Bases de datos locales ===
+*.db
+*.sqlite
+*.sqlite3
+
+# === Audio temporal / respuestas de voz ===
+*.mp3
+*.ogg
+*.wav
+
+# === Sesiones persistentes de navegador (Playwright) ===
+config/user_data_*/
+config/user_data_linkedin/
+config/user_data_indeed/
+
+# === Logs, capturas y depuración ===
+logs/
+*.log
+
+# === Documentos y CVs personales generados ===
+docs/*.docx
+docs/*.pdf
+data/cv_master_es.json
+data/cv_master_en.json
+data/memory/
+data/memory/*
+
+# === Estado runtime y scripts temporales ===
+state.json
+diff_proposed.json
+scratch_*.py
+*.bak
+
+# === Entorno Python y caché ===
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+Thumbs.db

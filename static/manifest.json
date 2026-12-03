@@ -1,0 +1,23 @@
+{
+  "name": "Career Sync Agent",
+  "short_name": "Career Sync",
+  "description": "Panel local de gestión, traducción ATS y sincronización segura de hoja de vida.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#2563eb",
+  "lang": "es",
+  "craft": "FC-AGY-01",
+  "icons": [
+    {
+      "src": "/static/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/static/logo.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    }
+  ]
+}

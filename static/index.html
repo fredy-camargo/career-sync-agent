@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="craft-sig" content="FC-AGY-01" />
+  <title>Career Sync Agent — Centro de Control</title>
+  <link rel="icon" type="image/svg+xml" href="/static/logo.svg" />
+  <link rel="manifest" href="/static/manifest.json" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="/static/logo.svg" alt="Emblema Career Sync Agent" class="brand-logo" width="44" height="44" />
+        <div class="brand-text">
+          <h1>Career Sync Agent</h1>
+          <p class="subtitle">Centro local de gestión ATS, documentos Word y sincronización segura</p>
+        </div>
+      </div>
+      <div class="topbar-badges">
+        <span id="health-pill" class="pill pill-neutral">Verificando servidor...</span>
+        <span class="pill pill-secure" title="Escucha restringida a 127.0.0.1">Solo Local (127.0.0.1)</span>
+      </div>
+    </header>
+
+    <nav class="tabs-nav" aria-label="Secciones principales">
+      <button type="button" class="tab-btn active" data-tab="panel">1. Panel General</button>
+      <button type="button" class="tab-btn" data-tab="editor">2. Editor de CV (ES / EN)</button>
+      <button type="button" class="tab-btn" data-tab="docs">3. Documentos Word</button>
+      <button type="button" class="tab-btn" data-tab="portales">4. Portales (LinkedIn / Indeed)</button>
+      <button type="button" class="tab-btn" data-tab="auditoria">5. Auditoría &amp; Seguridad</button>
+      <button type="button" class="tab-btn" data-tab="telegram">6. Telegram &amp; Logs</button>
+    </nav>
+
+    <div id="toast-area" class="toast-area" aria-live="polite"></div>
+
+    <main class="main-content">
+      <!-- TAB 1: PANEL GENERAL -->
+      <section id="tab-panel" class="tab-panel active">
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-header">
+              <h2>Resumen del Perfil Maestro</h2>
+              <button type="button" id="btn-refresh-all" class="btn btn-secondary btn-sm">Actualizar todo</button>
+            </div>
+            <div id="profile-summary-box" class="summary-box">
+              <p class="muted">Cargando perfil...</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2>Estado de Sincronización</h2>
+            </div>
+            <div id="sync-status-box" class="status-box">
+              <p class="muted">Cargando estado...</p>
+            </div>
+          </article>
+        </div>
+
+        <article class="card">
+          <div class="card-header">
+            <h2>Acciones Rápidas</h2>
+          </div>
+          <div class="actions-row">
+            <button type="button" id="btn-quick-translate" class="btn btn-primary">Traducir CV (ES → EN)</button>
+            <button type="button" id="btn-quick-docs" class="btn btn-success">Generar Documentos Word</button>
+            <button type="button" id="btn-quick-audit" class="btn btn-secondary">Ejecutar Auditoría ATS</button>
+            <button type="button" id="btn-quick-scan" class="btn btn-secondary">Escaneo de Seguridad</button>
+          </div>
+          <div id="quick-action-output" class="result-banner hidden"></div>
+        </article>
+      </section>
+
+      <!-- TAB 2: EDITOR DE CV -->
+      <section id="tab-editor" class="tab-panel">
+        <article class="card">
+          <div class="card-header editor-toolbar">
+            <div class="toolbar-group">
+              <h2>Editor de CV Maestro</h2>
+              <select id="editor-lang-select" class="input-select" aria-label="Idioma del CV">
+                <option value="es">Español (cv_master_es.json)</option>
+                <option value="en">Inglés (cv_master_en.json)</option>
+              </select>
+              <div class="mode-switch" role="group" aria-label="Modo de edición">
+                <button type="button" id="btn-mode-guided" class="btn btn-sm btn-primary">Edición Guiada</button>
+                <button type="button" id="btn-mode-json" class="btn btn-sm btn-secondary">JSON Validado</button>
+              </div>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" id="btn-cv-reload" class="btn btn-secondary btn-sm">Recargar</button>
+              <button type="button" id="btn-cv-save" class="btn btn-primary btn-sm">Guardar Cambios</button>
+              <button type="button" id="btn-cv-save-docs" class="btn btn-success btn-sm">Guardar y Regenerar Word</button>
+            </div>
+          </div>
+
+          <div id="editor-guided-view" class="editor-guided"></div>
+
+          <div id="editor-json-view" class="editor-json hidden">
+            <p class="muted">Edita el JSON directamente. Será validado estrictamente con el esquema Pydantic CVMaster antes de guardarse.</p>
+            <textarea id="cv-json-textarea" class="json-textarea" spellcheck="false" aria-label="Contenido JSON del CV"></textarea>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 3: DOCUMENTOS WORD -->
+      <section id="tab-docs" class="tab-panel">
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-header">
+              <h2>Datos de Contacto en Cabecera</h2>
+            </div>
+            <div id="docs-contact-box" class="contact-card-body">
+              <p class="muted">Cargando datos de contacto...</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2>Documentos Generados (.docx)</h2>
+              <button type="button" id="btn-docs-regenerate" class="btn btn-success btn-sm">Regenerar Ambos</button>
+            </div>
+            <div id="docs-files-box" class="docs-list">
+              <p class="muted">Verificando documentos...</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 4: PORTALES -->
+      <section id="tab-portales" class="tab-panel">
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-header">
+              <h2>LinkedIn</h2>
+            </div>
+            <div id="portal-linkedin-status" class="portal-status-body"></div>
+            <div class="portal-controls">
+              <button type="button" id="btn-linkedin-dryrun" class="btn btn-secondary">Previsualizar Diff (Dry-Run)</button>
+              <label class="checkbox-row">
+                <input type="checkbox" id="chk-confirm-linkedin" />
+                <span>Confirmo revisión del diff (Human-in-the-Loop) para aplicar cambios reales</span>
+              </label>
+              <button type="button" id="btn-linkedin-sync" class="btn btn-primary">Sincronizar LinkedIn Real</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2>Indeed</h2>
+            </div>
+            <div id="portal-indeed-status" class="portal-status-body"></div>
+            <div class="portal-controls">
+              <button type="button" id="btn-indeed-dryrun" class="btn btn-secondary">Previsualizar Diff (Dry-Run)</button>
+              <label class="checkbox-row">
+                <input type="checkbox" id="chk-confirm-indeed" />
+                <span>Confirmo revisión del diff (Human-in-the-Loop) para aplicar cambios reales</span>
+              </label>
+              <button type="button" id="btn-indeed-sync" class="btn btn-primary">Sincronizar Indeed Real</button>
+            </div>
+          </article>
+        </div>
+
+        <article class="card">
+          <div class="card-header">
+            <h2>Vista Previa de Cambios Propuestos (diff_proposed.json)</h2>
+            <button type="button" id="btn-refresh-diff" class="btn btn-secondary btn-sm">Recargar Diff</button>
+          </div>
+          <div id="diff-preview-box" class="diff-box">
+            <p class="muted">Cargando diff...</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 5: AUDITORÍA & SEGURIDAD -->
+      <section id="tab-auditoria" class="tab-panel">
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-header">
+              <h2>Auditoría Profesional ATS</h2>
+              <div class="toolbar-group">
+                <select id="audit-lang-select" class="input-select" aria-label="Idioma a auditar">
+                  <option value="es">Español (ES)</option>
+                  <option value="en">Inglés (EN)</option>
+                </select>
+                <button type="button" id="btn-run-audit" class="btn btn-primary btn-sm">Ejecutar Auditoría</button>
+              </div>
+            </div>
+            <div id="audit-result-box" class="audit-box">
+              <p class="muted">Presiona "Ejecutar Auditoría" para calcular el puntaje ATS y propuestas de mejora.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2>Escaneo de Seguridad OWASP 2025</h2>
+              <button type="button" id="btn-run-security" class="btn btn-warning btn-sm">Escanear Proyecto</button>
+            </div>
+            <div id="security-result-box" class="security-box">
+              <p class="muted">Presiona "Escanear Proyecto" para verificar cumplimiento Zero-Trust, secretos y permisos.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 6: TELEGRAM & LOGS -->
+      <section id="tab-telegram" class="tab-panel">
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-header">
+              <h2>Estado de Integraciones</h2>
+              <button type="button" id="btn-refresh-telegram" class="btn btn-secondary btn-sm">Verificar</button>
+            </div>
+            <div id="telegram-status-box" class="status-box">
+              <p class="muted">Verificando variables de entorno...</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2>Guía Paso a Paso: BotFather &amp; Zero-Trust</h2>
+            </div>
+            <ol class="guide-steps">
+              <li>Abre Telegram y busca <strong>@BotFather</strong>. Envía el comando <code>/newbot</code> y asigna un nombre y usuario terminado en <code>bot</code>.</li>
+              <li>Copia el token entregado por BotFather y agrégalo en el archivo <code>.env</code> como <code>TELEGRAM_BOT_TOKEN=tu_token</code>.</li>
+              <li>Deja <code>TELEGRAM_ALLOWED_USER_ID=</code> vacío inicialmente y ejecuta <code>iniciar_telegram.bat</code> (o <code>iniciar_agente.bat</code>).</li>
+              <li>Envía un primer mensaje (ej. <code>/start</code>) al bot desde tu cuenta personal de Telegram. En modo autodescubrimiento, el bot responderá únicamente con tu <strong>ID numérico</strong> sin ejecutar comandos.</li>
+              <li>Agrega <code>TELEGRAM_ALLOWED_USER_ID=tu_id_numerico</code> en <code>.env</code> y reinicia el bot. Desde ese momento solo tu ID podrá usar <code>/status</code>, <code>/translate</code>, <code>/generate</code>, <code>/cv</code>, <code>/audit</code>, <code>/sync_linkedin</code> y <code>/voz</code>.</li>
+            </ol>
+          </article>
+        </div>
+
+        <article class="card">
+          <div class="card-header">
+            <h2>Visor de Logs en Vivo (últimas 100 líneas)</h2>
+            <div class="toolbar-group">
+              <input type="search" id="logs-filter-input" class="input-text" placeholder="Filtrar logs..." aria-label="Filtrar logs" />
+              <button type="button" id="btn-refresh-logs" class="btn btn-secondary btn-sm">Actualizar Logs</button>
+            </div>
+          </div>
+          <pre id="logs-viewer" class="logs-pre">Cargando registros...</pre>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

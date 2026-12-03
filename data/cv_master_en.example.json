@@ -1,0 +1,93 @@
+{
+  "nombre": "ALEXANDER MORALES VEGA",
+  "titulo_profesional": "Financial Data Scientist | AI & Business Intelligence Specialist",
+  "resumen": "Financial Data Scientist with experience in banking and insurance, specializing in advanced analytics, business intelligence, and reporting automation. Proficient in Python, SQL, Power BI, and ETL workflows to turn complex datasets into high-impact executive decisions.",
+  "contacto": {
+    "email": "alexander.morales.example@example.com",
+    "telefono": "+57 300 0000000",
+    "ubicacion": "Bogotá, Colombia",
+    "linkedin": "linkedin.com/in/alexander-morales-example",
+    "github": "github.com/alexander-morales-example"
+  },
+  "experiencia": [
+    {
+      "cargo": "Business Intelligence Specialist",
+      "empresa": "Empresa Financiera Demo S.A.",
+      "ubicacion": "Bogotá, Colombia",
+      "fecha_inicio": "2024-03",
+      "fecha_fin": "present",
+      "logros": [
+        "Led the design of executive dashboards in Power BI and SQL, cutting monthly KPI consolidation time by 60% for senior leadership.",
+        "Automated data extraction and validation pipelines using Python, eliminating manual rework and ensuring operational traceability."
+      ]
+    },
+    {
+      "cargo": "Senior Financial Analyst",
+      "empresa": "Aseguradora Modelo S.A.",
+      "ubicacion": "Bogotá, Colombia",
+      "fecha_inicio": "2021-01",
+      "fecha_fin": "2024-02",
+      "logros": [
+        "Optimized accounting and regulatory report reconciliations through SQL and Excel/VBA automation, reducing closing cycles by 3 days.",
+        "Developed budget forecasting models that improved quarterly forecast accuracy by 15%."
+      ]
+    }
+  ],
+  "educacion": [
+    {
+      "titulo": "Master in Data Analytics",
+      "institucion": "Universidad Ejemplo",
+      "ubicacion": "Bogotá, Colombia",
+      "fecha_inicio": "2023-08",
+      "fecha_fin": "present",
+      "detalles": [
+        "Focused on applied machine learning, statistical modeling, and executive data visualization."
+      ]
+    },
+    {
+      "titulo": "Bachelor in Finance and International Business",
+      "institucion": "Universidad Ejemplo",
+      "ubicacion": "Bogotá, Colombia",
+      "fecha_inicio": "2014-01",
+      "fecha_fin": "2018-12",
+      "detalles": []
+    }
+  ],
+  "skills": [
+    {
+      "categoria": "Data & Analytics",
+      "habilidades": [
+        "Python",
+        "SQL",
+        "Microsoft Power BI",
+        "Machine Learning",
+        "ETL & Automation"
+      ]
+    },
+    {
+      "categoria": "Management & Strategy",
+      "habilidades": [
+        "Data Storytelling",
+        "Financial Planning",
+        "Technical Leadership"
+      ]
+    }
+  ],
+  "idiomas": [
+    {
+      "nombre": "Spanish",
+      "nivel": "Native"
+    },
+    {
+      "nombre": "English",
+      "nivel": "B2"
+    }
+  ],
+  "certificaciones": [
+    {
+      "nombre": "Business Intelligence Specialization",
+      "emisor": "Demo Technology Institute",
+      "fecha": "2023-05"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "linkedin": {
+    "url": "https://www.linkedin.com",
+    "login_url": "https://www.linkedin.com/login",
+    "profile_edit_url": "https://www.linkedin.com/in/me/edit/",
+    "selectors": {
+      "username_input": "input[autocomplete='username']:visible, input[type='email']:visible, input#username:visible",
+      "password_input": "input[autocomplete='current-password']:visible, input[type='password']:visible, input#password:visible",
+      "login_btn": "button:visible:has-text('Sign in'):not(:has-text('Microsoft')):not(:has-text('Google')):not(:has-text('Apple')):not(:has-text('Join')), button:visible:has-text('Iniciar sesión'):not(:has-text('Microsoft')):not(:has-text('Google')):not(:has-text('Apple'))",
+      "captcha_challenge": "iframe[title*='verification'], div.checkpoint-challenge, #captcha-dialog",
+      "profile_section": "section.artdeco-card",
+      "edit_about_btn": "a[href*='summary/new']:visible, button[aria-label*='Edit about']:visible, button[aria-label*='Editar extracto']:visible, button[aria-label*='Editar «Acerca de»']:visible",
+      "edit_experience_btn": "button[aria-label*='Add new experience'], a[href*='details/experience']",
+      "save_btn": "button.pe-form-footer__action--submit:visible, button:has-text('Guardar'):visible, button:has-text('Save'):visible"
+    }
+  },
+  "indeed": {
+    "url": "https://www.indeed.com",
+    "login_url": "https://secure.indeed.com/account/login",
+    "selectors": {
+      "username_input": "input#ifl-InputFormField-email, input[name='__email'], input[type='email'], input#login-emailonly-text",
+      "password_input": "input#ifl-InputFormField-password, input[name='__password'], input[type='password'], input#login-password",
+      "login_btn": "button[type='submit']",
+      "captcha_challenge": "iframe[src*='cloudflare'], iframe[src*='hcaptcha'], iframe[src*='recaptcha'], div#challenge-running, div.cf-turnstile, #captcha-dialog",
+      "resume_upload_input": "input[type='file']"
+    }
+  }
+}

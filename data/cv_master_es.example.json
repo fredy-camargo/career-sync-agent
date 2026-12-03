@@ -1,0 +1,93 @@
+{
+  "nombre": "ALEXANDER MORALES VEGA",
+  "titulo_profesional": "Financial Data Scientist | AI & Business Intelligence Specialist",
+  "resumen": "Científico de Datos Financieros con experiencia en banca y seguros, especializado en analítica avanzada, inteligencia de negocios y automatización de reportes. Experto en Python, SQL, Power BI y flujos ETL para transformar datos complejos en decisiones ejecutivas de alto impacto.",
+  "contacto": {
+    "email": "alexander.morales.example@example.com",
+    "telefono": "+57 300 0000000",
+    "ubicacion": "Bogotá, Colombia",
+    "linkedin": "linkedin.com/in/alexander-morales-example",
+    "github": "github.com/alexander-morales-example"
+  },
+  "experiencia": [
+    {
+      "cargo": "Especialista de Inteligencia de Negocios",
+      "empresa": "Empresa Financiera Demo S.A.",
+      "ubicacion": "Bogotá, Colombia",
+      "fecha_inicio": "2024-03",
+      "fecha_fin": "presente",
+      "logros": [
+        "Lideré el diseño de tableros ejecutivos en Power BI y SQL, reduciendo en 60% el tiempo de consolidación de indicadores mensuales para la alta dirección.",
+        "Automaticé flujos de extracción y validación de datos con Python, eliminando reprocesos manuales y asegurando la trazabilidad operativa."
+      ]
+    },
+    {
+      "cargo": "Analista Financiero Senior",
+      "empresa": "Aseguradora Modelo S.A.",
+      "ubicacion": "Bogotá, Colombia",
+      "fecha_inicio": "2021-01",
+      "fecha_fin": "2024-02",
+      "logros": [
+        "Optimicé la conciliación de reportes contables y regulatorios mediante SQL y automatización en Excel/VBA, reduciendo los tiempos de cierre en 3 días.",
+        "Desarrollé modelos de proyección presupuestal que mejoraron la precisión del forecast trimestral en 15%."
+      ]
+    }
+  ],
+  "educacion": [
+    {
+      "titulo": "Maestría en Analítica de Datos",
+      "institucion": "Universidad Ejemplo",
+      "ubicacion": "Bogotá, Colombia",
+      "fecha_inicio": "2023-08",
+      "fecha_fin": "presente",
+      "detalles": [
+        "Enfoque en aprendizaje automático aplicado, modelado estadístico y visualización ejecutiva de datos."
+      ]
+    },
+    {
+      "titulo": "Profesional en Finanzas y Negocios Internacionales",
+      "institucion": "Universidad Ejemplo",
+      "ubicacion": "Bogotá, Colombia",
+      "fecha_inicio": "2014-01",
+      "fecha_fin": "2018-12",
+      "detalles": []
+    }
+  ],
+  "skills": [
+    {
+      "categoria": "Datos y Analítica",
+      "habilidades": [
+        "Python",
+        "SQL",
+        "Microsoft Power BI",
+        "Machine Learning",
+        "ETL y Automatización"
+      ]
+    },
+    {
+      "categoria": "Gestión y Estrategia",
+      "habilidades": [
+        "Data Storytelling",
+        "Planeación Financiera",
+        "Liderazgo Técnico"
+      ]
+    }
+  ],
+  "idiomas": [
+    {
+      "nombre": "Español",
+      "nivel": "Nativo"
+    },
+    {
+      "nombre": "Inglés",
+      "nivel": "B2"
+    }
+  ],
+  "certificaciones": [
+    {
+      "nombre": "Especialización en Business Intelligence",
+      "emisor": "Instituto Tecnológico Demo",
+      "fecha": "2023-05"
+    }
+  ]
+}
