@@ -588,9 +588,15 @@ async def sync_github_link_to_linkedin(
 
             await dismiss_promotional_popups(page)
 
-            # 1. Intentar agregar en Contact Info -> Websites
-            await page.goto("https://www.linkedin.com/in/me/overlay/contact-info/")
-            await asyncio.sleep(2.5)
+            # 1. Intentar agregar en Contact Info -> Websites (abriendo el modal por clic)
+            ci_trigger = page.locator("a[href*='overlay/contact-info']:visible").first
+            if await ci_trigger.is_visible(timeout=4000):
+                await ci_trigger.click()
+                await asyncio.sleep(2.5)
+            else:
+                await page.goto("https://www.linkedin.com/in/me/overlay/contact-info/")
+                await asyncio.sleep(2.5)
+
             if await check_captcha(page, linkedin_config, interactive=interactive) and not interactive:
                 return {
                     "ok": False,
@@ -601,7 +607,9 @@ async def sync_github_link_to_linkedin(
                 }
 
             modal_content = await page.content()
-            if normalized_url.lower() in modal_content.lower() or normalized_url.replace("https://", "").lower() in modal_content.lower():
+            slug = normalized_url.replace("https://", "").replace("http://", "").lower()
+            encoded_slug = slug.replace("/", "%2F")
+            if slug in modal_content.lower() or encoded_slug in modal_content.lower():
                 update_portal_state("linkedin", "synchronized", last_section="github_contact_info")
                 return {
                     "ok": True,
@@ -612,29 +620,49 @@ async def sync_github_link_to_linkedin(
                 }
 
             edit_contact_btn = page.locator(
-                "a[href*='edit/contact-info']:visible, button[aria-label*='Editar información de contacto']:visible, "
-                "button[aria-label*='Edit contact info']:visible"
+                "a[href*='edit/forms/contact-info']:visible, a[href*='edit/contact-info']:visible, "
+                "button[aria-label*='Editar información de contacto']:visible, button[aria-label*='Edit contact info']:visible"
             ).first
             if await edit_contact_btn.is_visible(timeout=3000):
                 await edit_contact_btn.click()
                 await asyncio.sleep(2.5)
 
-                add_site_btn = page.locator(
+                dlg = page.locator("dialog[open], div[role='dialog']").filter(
+                    has_text="información de contacto"
+                ).first
+                if await dlg.count() == 0:
+                    dlg = page.locator("dialog[open], div[role='dialog']").first
+
+                add_site_btn = dlg.locator(
                     "button:has-text('Añadir sitio web'):visible, button:has-text('Add website'):visible, "
                     "button:has-text('Add a website'):visible"
                 ).first
                 if await add_site_btn.is_visible(timeout=3000):
+                    await add_site_btn.scroll_into_view_if_needed()
                     await add_site_btn.click()
                     await asyncio.sleep(1.5)
 
-                url_inputs = page.locator("input[id*='website']:visible, input[name*='website']:visible, input[type='url']:visible")
+                url_inputs = dlg.locator(
+                    "input[id*='website']:visible, input[name*='website']:visible, "
+                    "input[type='url']:visible, input[type='text']:visible"
+                )
                 if await url_inputs.count() > 0:
                     target_input = url_inputs.last
+                    await target_input.scroll_into_view_if_needed()
                     await target_input.fill(normalized_url)
-                    save_btn = page.locator(
+                    selects = dlg.locator("select:visible")
+                    if await selects.count() > 0:
+                        last_sel = selects.last
+                        opts = await last_sel.locator("option").all_inner_texts()
+                        for opt in opts:
+                            if any(k in opt.lower() for k in ("cartera", "portafolio", "portfolio", "personal")):
+                                await last_sel.select_option(label=opt)
+                                break
+                    save_btn = dlg.locator(
                         "button.pe-form-footer__action--submit:visible, button:has-text('Guardar'):visible, button:has-text('Save'):visible"
-                    ).first
+                    ).last
                     if await save_btn.is_visible(timeout=3000):
+                        await save_btn.scroll_into_view_if_needed()
                         await save_btn.click()
                         await asyncio.sleep(3)
                         update_portal_state("linkedin", "synchronized", last_section="github_contact_info")

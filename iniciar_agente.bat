@@ -10,8 +10,8 @@ if not exist ".venv\Scripts\python.exe" (
 
 call "%~dp0.venv\Scripts\activate.bat"
 
-echo [INFO] Iniciando servidor local Career Sync Agent en http://127.0.0.1:8000 ...
-start "Career Sync Agent API" /D "%~dp0" "%~dp0.venv\Scripts\python.exe" -m uvicorn app:app --host 127.0.0.1 --port 8000
+echo [INFO] Iniciando servidor local Career Sync Agent en http://127.0.0.1:8010 ...
+start "Career Sync Agent API" /D "%~dp0" "%~dp0.venv\Scripts\python.exe" -m uvicorn app:app --host 127.0.0.1 --port 8010
 
 set "HAS_TG_TOKEN="
 if exist "%~dp0.env" (
@@ -32,6 +32,6 @@ if defined HAS_TG_TOKEN (
 )
 
 timeout /t 2 /nobreak >nul
-start "" "http://127.0.0.1:8000"
+start "" "http://127.0.0.1:8010"
 echo [OK] Career Sync Agent iniciado.
 exit /b 0

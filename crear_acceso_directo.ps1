@@ -13,7 +13,7 @@ $WshShell = New-Object -ComObject WScript.Shell
 $Shortcut = $WshShell.CreateShortcut($ShortcutPath)
 $Shortcut.TargetPath = $TargetBat
 $Shortcut.WorkingDirectory = $ProjectDir
-$Shortcut.Description = "Iniciar Career Sync Agent (Panel Local 127.0.0.1:8000)"
+$Shortcut.Description = "Iniciar Career Sync Agent (Panel Local 127.0.0.1:8010)"
 $Shortcut.WindowStyle = 1
 $Shortcut.Save()
 

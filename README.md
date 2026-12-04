@@ -8,7 +8,7 @@ Plataforma local y segura para gestionar, traducir, auditar y sincronizar tu **H
 
 ```text
 CV_Fredy/
-├── app.py                     # Servidor web FastAPI (solo 127.0.0.1:8000) + middleware de seguridad
+├── app.py                     # Servidor web FastAPI (solo 127.0.0.1:8010) + middleware de seguridad
 ├── telegram_bot.py            # Bot de Telegram Zero-Trust con autodescubrimiento y voz es-CO-SalomeNeural
 ├── orchestrator.py            # Orquestador principal de estado, traducción, DOCX y portales
 ├── harness.py                 # Utilidades seguras: BASE_DIR, load_env, SHA-256, sanitización Gemini y guardrails
@@ -78,12 +78,12 @@ Variables principales en `.env`:
 .\.venv\Scripts\python.exe app.py
 ```
 
-El servidor escucha **exclusivamente** en `http://127.0.0.1:8000` (nunca expuesto a `0.0.0.0`).
+El servidor escucha **exclusivamente** en `http://127.0.0.1:8010` (nunca expuesto a `0.0.0.0`).
 
 ### Acceso directo en Windows
 
 También puedes usar el lanzador de doble clic:
-- **`iniciar_agente.bat`**: activa `.venv`, inicia FastAPI en `127.0.0.1:8000`, abre el navegador automáticamente y lanza `telegram_bot.py` si `TELEGRAM_BOT_TOKEN` está configurado.
+- **`iniciar_agente.bat`**: activa `.venv`, inicia FastAPI en `127.0.0.1:8010`, abre el navegador automáticamente y lanza `telegram_bot.py` si `TELEGRAM_BOT_TOKEN` está configurado.
 - **`crear_acceso_directo.ps1`**: crea el acceso directo **`Career Sync Agent.lnk`** en el Escritorio de Windows.
 
 ### Secciones del Panel Web
